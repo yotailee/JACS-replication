@@ -1,0 +1,10 @@
+{
+  "physical_nodes": 246,
+  "candidates": 167,
+  "relay_states": 109,
+  "relays": 80,
+  "state_paths": 643,
+  "physical_triples": 524,
+  "targets": 123,
+  "guaranteed": 120
+}
