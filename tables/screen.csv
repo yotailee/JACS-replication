@@ -1,0 +1,17 @@
+name,dataset,wave,N,multi,noin,rmax,initial,e12,e15,e25,unresolved
+bos,bos_genetic,all,325,39,117,3,286,325,321,321,4
+candida,candida_genetic,all,367,43,28,4,324,367,367,367,0
+CKM-Physicians-Innovation,CKM-Physicians-Innovation,all,246,231,27,3,0,130,83,39,207
+CS-Aarhus,CS-Aarhus,all,61,59,0,5,0,0,0,0,61
+EU air transport,EUAirTransportation,all,450,269,33,31,181,347,246,181,269
+gallus,gallus_genetic,all,313,45,44,3,268,313,303,302,11
+humanHIV1,humanHIV1_genetic,all,1005,156,43,5,1004,1005,1005,1004,1
+HumanMicrobiome,HumanMicrobiome,all,305,194,0,16,111,202,111,111,194
+Kapferer-Tailor-Shop / time1,Kapferer-Tailor-Shop,time1,39,35,0,2,0,0,0,0,39
+Kapferer-Tailor-Shop / time2,Kapferer-Tailor-Shop,time2,39,37,0,2,0,0,0,0,39
+Lazega-Law-Firm,Lazega-Law-Firm,all,71,71,0,3,0,0,0,0,71
+London transport,london_transport,all,369,29,0,3,340,369,340,340,29
+Pierre Auger,pierreauger,all,514,228,0,8,404,511,407,407,107
+plasmodium,plasmodium_genetic,all,1203,3,332,2,1203,1203,1203,1203,0
+rattus,rattus_genetic,all,2640,530,351,4,2640,2640,2640,2640,0
+xenopus,xenopus_genetic,all,461,101,135,4,442,461,454,454,7

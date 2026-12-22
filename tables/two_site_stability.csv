@@ -1,0 +1,6 @@
+dataset,wave,repeats,matching_runs,same_mode,mode0_count,modec_count,same0_pairs,samec_pairs,within_pairs
+CKM-Physicians-Innovation,all,12,10,1,12,10,66,46,66
+CS-Aarhus,all,12,9,1,9,12,39,66,66
+Kapferer-Tailor-Shop,time1,12,11,1,12,11,66,55,66
+Kapferer-Tailor-Shop,time2,12,10,1,11,11,55,55,66
+Lazega-Law-Firm,all,12,6,1,6,12,19,66,66
