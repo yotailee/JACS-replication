@@ -1,0 +1,12 @@
+/data/
+/results/
+/redraw/
+__pycache__/
+*.pyc
+*.npz
+*.zip
+*.pdf
+*.docx
+*.tex
+.env
+.venv/
