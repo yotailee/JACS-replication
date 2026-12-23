@@ -5,6 +5,16 @@ __pycache__/
 *.pyc
 *.npz
 *.zip
+!datasets/raw/auger.zip
+!datasets/raw/bos.zip
+!datasets/raw/candida.zip
+!datasets/raw/gallus.zip
+!datasets/raw/hiv.zip
+!datasets/raw/london.zip
+!datasets/raw/microbiome.zip
+!datasets/raw/plasmodium.zip
+!datasets/raw/rattus.zip
+!datasets/raw/xenopus.zip
 *.pdf
 *.docx
 *.tex

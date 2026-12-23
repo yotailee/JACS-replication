@@ -1,6 +1,10 @@
 # JACS replication materials
 
-This repository accompanies *Interlayer coupling and first entry reshape susceptibility rankings in multiplex networks*. It contains the normalized linear-threshold (LT) implementation, plotting code, and aggregate data for checking the principal numerical claims. All included networks are identified by dataset name only. Raw graphs, participant identities, individual scores, rosters, and manuscript files are excluded.
+This repository accompanies *Interlayer coupling and first entry reshape susceptibility rankings in multiplex networks*. It provides the normalized linear threshold (LT) implementation, network preprocessing, random seeds, aggregate results and plotting code.
+
+[Data catalog](datasets/README.md) · [Licenses](datasets/LICENSES.md) · [Input reconstruction](preprocessing/README.md)
+
+The catalog covers 25 sources. Ten networks are supplied under their original licenses. The other 15 have provider links. The repository excludes individual rankings, intervention rosters and manuscript files. The input scripts rebuild the 16 identification scenarios and check the additional defense inputs. Full comparisons with externally trained baselines require their original implementations.
 
 ## Reproduce the aggregate checks
 
@@ -35,9 +39,15 @@ At fixed transmission mass and seed budget, each coupling response is measured a
 | defense_by_source.csv, contrasts.csv | Deployment means on sources and paired comparisons. Entry and blocking use loss reductions in percentage points. Detection is a percentage. This pooled contact benchmark has no layer-switching parameter. |
 | ckm_coverage.json | Aggregate count of the sufficient path configurations from Theorem 2. |
 
-## Using independently obtained network inputs
+## Reconstruct the four LT input graphs
 
-The aggregate checks do not need network files. To repeat the graph computations obtain the corresponding inputs under the terms of their providers. Graph processing retains observed endpoints of non-loop intralayer arcs and one inert state for a global isolate. Encode an undirected edge in both directions. Use zero-based state indices and consecutive physical indices. Save the following numeric arrays in data/ckm.npz, data/aarhus.npz, data/eu.npz and data/london.npz.
+The aggregate checks use the tables alone. To rebuild the four scan inputs, review the [provider terms](datasets/LICENSES.md), then run the command below. It uses the bundled London tables and retrieves pinned copies of CKM, CS-Aarhus and EU air if absent. For offline use, the full 16-scenario export and additional defense checks, see [preprocessing](preprocessing/README.md).
+
+```sh
+python -B preprocessing/export.py --fetch
+```
+
+The files in data/ are indexed state graphs. Each contains these arrays.
 
 | Key | Meaning |
 | --- | --- |
@@ -53,4 +63,4 @@ python -B scan.py --data data --out results/cells
 python -B summarize_scan.py --cells results/cells --out results
 ```
 
-The first command is a structural count. The last two commands require the independently obtained graphs and run or summarize the full simulation grid. Use a fresh output directory for a new campaign. The aggregate release supports verification of summary statistics. It does not include the individual data needed to regenerate initial membership assignments or the original training pipelines of external baselines.
+The first command is a structural count. The last two commands run or summarize the full simulation grid using the prepared inputs. Use a fresh output directory for a new campaign. The aggregate release supports verification of summary statistics. It does not include the individual data needed to regenerate initial membership assignments or the original training pipelines of external baselines.
