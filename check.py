@@ -102,5 +102,20 @@ if __name__=='__main__':
     check_rankings()
     check_magnitude()
     check_protection()
+    from verification.diagnostics import aggregate
+    from verification.metrics import KEY, METRICS, protocols, wins
+    aggregate()
+    ref = pd.read_csv(ROOT/'verification/monstor_metrics.csv')
+    assert len(ref)==96 and not ref.duplicated(KEY+['c']).any()
+    z = pd.read_csv(ROOT/'verification/zero_detail.csv')
+    for c,df in [(0,z),(.5,read('coupled_detail')),(.5,read('coupled_runs'))]:
+        a = df[df.method=='MONSTOR+'].set_index(KEY,verify_integrity=True).sort_index()
+        b = ref[ref.c==c].set_index(KEY,verify_integrity=True).sort_index()
+        assert a.index.equals(b.index) and len(a)==48
+        same(a[METRICS],b[METRICS])
+    print('MONSTOR+ by coupling',ref.groupby('c')[['rho','tau_b','J20_pct','MAE_pp']].mean())
+    print('Zero-coupling wins',wins(z).sum().to_dict())
+    for label, table in protocols(read('coupled_runs')):
+        print('Coupled wins',label,table.sum().to_dict())
     print('All aggregate checks passed.')
 

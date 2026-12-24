@@ -4,7 +4,7 @@ This repository accompanies *Interlayer coupling and first entry reshape suscept
 
 [Data catalog](datasets/README.md) · [Licenses](datasets/LICENSES.md) · [Input reconstruction](preprocessing/README.md)
 
-The catalog covers 25 sources. Ten networks are supplied under their original licenses. The other 15 have provider links. The repository excludes individual rankings, intervention rosters and manuscript files. The input scripts rebuild the 16 identification scenarios and check the additional defense inputs. Full comparisons with externally trained baselines require their original implementations.
+The catalog covers 25 sources. Ten networks are supplied under their original licenses. The other 15 have provider links. The repository excludes individual rankings, intervention rosters and manuscript files. The input scripts rebuild the 16 identification scenarios and check the additional defense inputs. The [reproduction map](verification/README.md) covers the two-site replay, decline weighting, paired diagnostics, deployment comparisons and the fitted MONSTOR+ baseline. The two additional training-only networks are listed separately from the 25 evaluation sources.
 
 ## Reproduce the aggregate checks
 
@@ -16,7 +16,7 @@ python -B check.py
 python -B plot.py --out redraw
 ```
 
-The first script verifies the checksums and recomputes the reported quantities from the tables without simulating cascades. The second recreates the response curves in Fig. 3 and the shortlist panels in Fig. S17. The scripts write no changes to the archived tables.
+The check script verifies the checksums and recomputes the reported quantities from the tables without simulating cascades. The second recreates the response curves in Fig. 3 and the shortlist panels in Fig. S17. The scripts write no changes to the archived tables.
 
 ## What is measured
 
@@ -36,7 +36,7 @@ At fixed transmission mass and seed budget, each coupling response is measured a
 | dataset_means.csv, LT_batches.csv, elapsed.csv | Dataset means across models, batch-level LT contributions in probability units, and matched-time performance. Timing errors are in percentage points. A single reverse pass serves three budgets. |
 | screen.csv, screen_margins.csv | Counts of records excluded by the deterministic screen. The margins are in percentage points and both signs must exceed the margin. |
 | two_site.csv, two_site_stability.csv | Paired outcomes on five fixed rosters and within-roster repeatability. Gains are in percentage points. Treat paired runs within a roster as repeated measurements. Average the two Kapferer waves before averaging four datasets. |
-| defense_by_source.csv, contrasts.csv | Deployment means on sources and paired comparisons. Entry and blocking use loss reductions in percentage points. Detection is a percentage. This pooled contact benchmark has no layer-switching parameter. |
+| defense_by_source.csv, contrasts.csv | Means on the 12 shared sources and comparisons over 12 or up to 14 sources. See verification/additional_sources.csv for the two four-method networks. Entry and blocking use loss reductions in percentage points. Detection is a percentage. This pooled contact benchmark has no layer-switching parameter. |
 | ckm_coverage.json | Aggregate count of the sufficient path configurations from Theorem 2. |
 
 ## Reconstruct the four LT input graphs
@@ -63,4 +63,8 @@ python -B scan.py --data data --out results/cells
 python -B summarize_scan.py --cells results/cells --out results
 ```
 
-The first command is a structural count. The last two commands run or summarize the full simulation grid using the prepared inputs. Use a fresh output directory for a new campaign. The aggregate release supports verification of summary statistics. It does not include the individual data needed to regenerate initial membership assignments or the original training pipelines of external baselines.
+The first command is a structural count. The last two commands run or summarize the full simulation grid using the prepared inputs. Use a fresh output directory for a new campaign. The [verification guide](verification/README.md) explains how to regenerate memberships and how to run neural inference. The default checks do not require PyTorch or personal data. Other external methods are represented by scores and provenance records. A complete rerun of every baseline and deployment experiment requires additional software and inputs.
+
+## LT comparison
+
+Training, validation and testing for MONSTOR+ use the same normalized LT rule with total input mass 0.8 and raw interlayer weights 0 and 0.5. See the [per-configuration results](verification/monstor_metrics.csv) and [network splits and evaluation protocol](verification/README.md). The default check also recomputes the three weighting conventions, paired bootstrap intervals and pointwise entrance contrasts.

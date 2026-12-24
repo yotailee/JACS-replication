@@ -20,3 +20,5 @@ __pycache__/
 *.tex
 .env
 .venv/
+!verification/fold0.npz
+!verification/fold1.npz
