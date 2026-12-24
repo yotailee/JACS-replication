@@ -1,0 +1,17 @@
+key,dataset,wave,j,paired_first,reference_base,monstor_seed,pool,targets,score_first,test_first
+bos,bos_genetic,all,0,628000,154829800,154828983,,,,
+candida,candida_genetic,all,1,628100,83750363,83749546,,,,
+ckm,CKM-Physicians-Innovation,all,2,628200,94274190,94273373,12,18,422000,422400
+aarhus,CS-Aarhus,all,3,628300,90410132,90409315,12,18,423000,423400
+eu,EUAirTransportation,all,4,628400,252540096,252539279,,,,
+gallus,gallus_genetic,all,5,628500,252961728,252960911,,,,
+hiv,humanHIV1_genetic,all,6,628600,196672016,196671199,,,,
+microbiome,HumanMicrobiome,all,7,628700,62071828,62071011,,,,
+kapferer1,Kapferer-Tailor-Shop,time1,8,628800,197930263,197929446,9,13,428000,428400
+kapferer2,Kapferer-Tailor-Shop,time2,9,628900,129124397,129123580,9,13,429000,429400
+lazega,Lazega-Law-Firm,all,10,629000,35056614,35055797,12,18,430000,430400
+london,london_transport,all,11,629100,15826046,15825229,,,,
+auger,pierreauger,all,12,629200,85591532,85590715,,,,
+plasmodium,plasmodium_genetic,all,13,629300,80904534,80903717,,,,
+rattus,rattus_genetic,all,14,629400,21186924,21186107,,,,
+xenopus,xenopus_genetic,all,15,629500,215404621,215403804,,,,

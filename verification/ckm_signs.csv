@@ -1,0 +1,5 @@
+alpha,m,low,high,group,n,paired,paired_and_both_forward
+0.8,2,0.1,0.25,sufficient,120,68,44
+0.8,2,0.1,0.25,other,126,20,8
+0.8,2,0.05,2.0,sufficient,120,110,97
+0.8,2,0.05,2.0,other,126,49,29

@@ -1,0 +1,50 @@
+{
+  "holdout": [
+    "ARA",
+    "CAN",
+    "CKM",
+    "GAL",
+    "LAW",
+    "MBIO",
+    "PLA",
+    "XEN"
+  ],
+  "training_networks": [
+    "CEL",
+    "RAT",
+    "PA",
+    "EUAIR",
+    "LON",
+    "BOS",
+    "AAR",
+    "KTS"
+  ],
+  "depth": 12,
+  "validation_mse": {
+    "4": 0.010947774164378643,
+    "8": 0.007685083895921707,
+    "12": 0.007635495159775019,
+    "16": 0.007894722744822502
+  },
+  "epoch_mean_loss": [
+    0.035411039167201966,
+    0.013017919201445238,
+    0.008289366273004717,
+    0.004563331700563822,
+    0.003676000477189767,
+    0.002797965951470678
+  ],
+  "epochs": 6,
+  "training_cases": 160,
+  "validation_cases": 80,
+  "threshold_draws_per_case": 48,
+  "training_seed": 20251110,
+  "order_seed": 671212,
+  "alpha": 0.8,
+  "c": [
+    0.0,
+    0.5
+  ],
+  "torch": "2.6.0+cpu",
+  "parameters_sha256": "ba0f81cefbcf0972561fd2a0e2f359fecacc104e3d4c7b78898101942974ffb2"
+}
